@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre Mi</title>
+
+    <link rel="stylesheet" href="css/normalize.css">
+    <link href="https://fonts.googleapis.com/css2?family=Krub:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/sobre.css">
+</head>
+
+<body>
+
+    <header>
+        <h1 class="titulo">Jean Carlos Meza Chuquillanqui</h1>
+    </header>
+
+    <div class="nav-bg">
+        <nav class="navegacion-principal contenedor">
+            <a href="index.html">Inicio</a>
+            <a href="sobre.html">Sobre Mi</a>
+            <a href="clientes.html">Clientes</a>
+            <a href="contacto.html">Contacto</a>
+        </nav>
+    </div>
+
+    <main class="contenedor sombra">
+        <h2>Sobre Mi</h2>
+
+        <!-- PERFIL -->
+        <section class="perfil">
+            <div class="foto-container">
+                <img src="img/perfil.jpg" id="fotoPerfil">
+                <label for="subirFoto" class="btn-subir-foto">
+                    📷
+                </label>
+                <input type="file" id="subirFoto" accept="image/*" style="display: none;">
+            </div>
+
+            <div class="datos">
+                <p><strong>Nombre:</strong> Jean Carlos Meza Chuquillanqui</p>
+                <p><strong>Edad:</strong> 26 años</p>
+                <p><strong>Nacionalidad:</strong> Peruano</p>
+                <p><strong>Ubicación:</strong> Cerro de Pasco</p>
+            </div>
+        </section>
+        <!-- DESCRIPCIÓN -->
+        <section class="descripcion">
+            <h3>Descripción</h3>
+            <p>
+                Soy desarrollador web apasionado por la tecnología y el diseño.
+                Me especializo en la creación de páginas modernas, aplicaciones web
+                y soluciones digitales.
+            </p>
+        </section>
+
+        <!-- PORTAFOLIO -->
+        <section>
+            <h3>Portafolio</h3>
+            <div class="proyectos">
+                <div class="proyecto">
+                    <h4>Sistema de Ventas</h4>
+                    <p>Gestión de ventas.</p>
+                </div>
+                <div class="proyecto">
+                    <h4>Sistema Escolar</h4>
+                    <p>Control de alumnos.</p>
+                </div>
+                <div class="proyecto">
+                    <h4>App Restaurante</h4>
+                    <p>Pedidos digitales.</p>
+                </div>
+                <div class="proyecto">
+                    <h4>Inventario</h4>
+                    <p>Control de stock.</p>
+                </div>
+                <div class="proyecto">
+                    <h4>Tienda Online</h4>
+                    <p>E-commerce.</p>
+                </div>
+                <div class="proyecto">
+                    <h4>Agenda Digital</h4>
+                    <p>Organización diaria.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- GALERIA -->
+        <section>
+            <h3>Galería</h3>
+            <div class="galeria">
+                <img src="img/gal1.png" alt="Galería 1">
+                <img src="img/gal2.png" alt="Galería 2">
+                <img src="img/gal3.png" alt="Galería 3">
+                <img src="img/gal4.png" alt="Galería 4">
+                <img src="img/gal5.png" alt="Galería 5">
+                <img src="img/gal6.png" alt="Galería 6">
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>Todos los derechos reservados. Jean Carlos Meza Chuquillanqui</p>
+    </footer>
+
+    <!-- SCRIPT PARA CAMBIAR FOTO -->
+    <script>
+        document.getElementById("subirFoto").addEventListener("change", function (event) {
+            const archivo = event.target.files[0];
+            if (archivo) {
+                const lector = new FileReader();
+                lector.onload = function (e) {
+                    document.getElementById("fotoPerfil").src = e.target.result;
+                }
+                lector.readAsDataURL(archivo);
+            }
+        });
+    </script>
+
+</body>
+
+</html>

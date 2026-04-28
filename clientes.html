@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clientes - Jean Carlos Meza</title>
+
+    <link rel="stylesheet" href="css/normalize.css">
+    <link href="https://fonts.googleapis.com/css2?family=Krub:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/clientes.css">
+</head>
+<body>
+
+<header>
+    <h1 class="titulo">Jean Carlos Meza Chuquillanqui</h1>
+</header>
+
+<div class="nav-bg">
+    <nav class="navegacion-principal contenedor">
+        <a href="index.html">Inicio</a>
+        <a href="sobre.html">Sobre Mi</a>
+        <a href="clientes.html">Clientes</a>
+        <a href="contacto.html">Contacto</a>
+    </nav>
+</div>
+
+<main class="contenedor">
+    <div class="sombra">
+        <h2>Nuestros Clientes</h2>
+        <p class="subtitulo">⭐ Lo que dicen de nosotros ⭐</p>
+
+        <!-- Botón para agregar comentario -->
+        <button class="btn-agregar" id="btnAgregar">
+            <i class="fas fa-comment-dots"></i> Dejar Comentario
+        </button>
+
+        <!-- Formulario para agregar comentario -->
+        <div class="formulario-agregar" id="formularioAgregar">
+            <h3><i class="fas fa-pen"></i> Nuevo Comentario</h3>
+            <div class="form-group">
+                <label><i class="fas fa-user"></i> Nombre completo:</label>
+                <input type="text" id="nombreCliente" placeholder="Ej: María González">
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-building"></i> Empresa:</label>
+                <input type="text" id="empresaCliente" placeholder="Ej: TechSolutions SAC">
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-briefcase"></i> Cargo:</label>
+                <input type="text" id="cargoCliente" placeholder="Ej: Gerente General">
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-comment"></i> Tu comentario:</label>
+                <textarea id="comentarioCliente" placeholder="¿Qué opinas de nuestro trabajo?"></textarea>
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-star"></i> Calificación:</label>
+                <select id="calificacion">
+                    <option value="5">★★★★★ (Excelente)</option>
+                    <option value="4">★★★★☆ (Muy bueno)</option>
+                    <option value="3">★★★☆☆ (Bueno)</option>
+                    <option value="2">★★☆☆☆ (Regular)</option>
+                    <option value="1">★☆☆☆☆ (Malo)</option>
+                </select>
+            </div>
+            <button class="btn-guardar" id="btnGuardar"><i class="fas fa-save"></i> Publicar Comentario</button>
+            <button class="btn-cancelar" id="btnCancelar"><i class="fas fa-times"></i> Cancelar</button>
+        </div>
+
+        <!-- Grid de clientes/testimonios -->
+        <div class="clientes-grid" id="clientesGrid">
+            <!-- Cliente 1 - Ejecutiva con traje -->
+            <div class="cliente" data-id="1">
+                <button class="btn-eliminar" onclick="eliminarComentario(this)"><i class="fas fa-trash"></i></button>
+                <div class="cliente-foto">
+                    <img src="https://images.pexels.com/photos/3769021/pexels-photo-3769021.jpeg?w=150&h=150&fit=crop" alt="María González">
+                </div>
+                <h3>María González</h3>
+                <div class="empresa">TechSolutions SAC</div>
+                <div class="cargo">Gerente General</div>
+                <div class="comentario">
+                    <p>"Excelente trabajo, muy profesional y cumplió con todos los plazos. Recomendado 100%"</p>
+                </div>
+                <div class="calificacion">★★★★★</div>
+            </div>
+
+            <!-- Cliente 2 - Ejecutivo con terno -->
+            <div class="cliente" data-id="2">
+                <button class="btn-eliminar" onclick="eliminarComentario(this)"><i class="fas fa-trash"></i></button>
+                <div class="cliente-foto">
+                    <img src="https://images.pexels.com/photos/697509/pexels-photo-697509.jpeg?w=150&h=150&fit=crop" alt="Carlos Ramírez">
+                </div>
+                <h3>Carlos Ramírez</h3>
+                <div class="empresa">InnovaGroup Perú</div>
+                <div class="cargo">Director de TI</div>
+                <div class="comentario">
+                    <p>"El sistema que desarrolló para mi negocio ha mejorado las ventas un 40%. Muy agradecido."</p>
+                </div>
+                <div class="calificacion">★★★★★</div>
+            </div>
+
+            <!-- Cliente 3 - Ejecutiva con traje formal -->
+            <div class="cliente" data-id="3">
+                <button class="btn-eliminar" onclick="eliminarComentario(this)"><i class="fas fa-trash"></i></button>
+                <div class="cliente-foto">
+                    <img src="https://images.pexels.com/photos/3769034/pexels-photo-3769034.jpeg?w=150&h=150&fit=crop" alt="Ana Lucía Torres">
+                </div>
+                <h3>Ana Lucía Torres</h3>
+                <div class="empresa">DigitalWare Corp</div>
+                <div class="cargo">CEO</div>
+                <div class="comentario">
+                    <p>"Diseños modernos y funcionales. Siempre atento a nuestras necesidades. Un placer trabajar con él."</p>
+                </div>
+                <div class="calificacion">★★★★★</div>
+            </div>
+
+            <!-- Cliente 4 - Ejecutivo con terno -->
+            <div class="cliente" data-id="4">
+                <button class="btn-eliminar" onclick="eliminarComentario(this)"><i class="fas fa-trash"></i></button>
+                <div class="cliente-foto">
+                    <img src="https://images.pexels.com/photos/3771110/pexels-photo-3771110.jpeg?w=150&h=150&fit=crop" alt="Jorge Mendoza">
+                </div>
+                <h3>Jorge Mendoza</h3>
+                <div class="empresa">MegaMarket Perú</div>
+                <div class="cargo">Propietario</div>
+                <div class="comentario">
+                    <p>"La página web que creó superó mis expectativas. Muy intuitiva y rápida. Excelente servicio."</p>
+                </div>
+                <div class="calificacion">★★★★★</div>
+            </div>
+
+            <!-- Cliente 5 - Ejecutiva con traje -->
+            <div class="cliente" data-id="5">
+                <button class="btn-eliminar" onclick="eliminarComentario(this)"><i class="fas fa-trash"></i></button>
+                <div class="cliente-foto">
+                    <img src="https://images.pexels.com/photos/3771082/pexels-photo-3771082.jpeg?w=150&h=150&fit=crop" alt="Laura Fernández">
+                </div>
+                <h3>Laura Fernández</h3>
+                <div class="empresa">Estudio Creativo</div>
+                <div class="cargo">Directora Creativa</div>
+                <div class="comentario">
+                    <p>"Muy profesional y creativo. Entendió exactamente lo que necesitaba. Volveré a contratarlo."</p>
+                </div>
+                <div class="calificacion">★★★★★</div>
+            </div>
+
+            <!-- Cliente 6 - Ejecutivo con terno -->
+            <div class="cliente" data-id="6">
+                <button class="btn-eliminar" onclick="eliminarComentario(this)"><i class="fas fa-trash"></i></button>
+                <div class="cliente-foto">
+                    <img src="https://images.pexels.com/photos/2379005/pexels-photo-2379005.jpeg?w=150&h=150&fit=crop" alt="Roberto Díaz">
+                </div>
+                <h3>Roberto Díaz</h3>
+                <div class="empresa">DataCenter Perú</div>
+                <div class="cargo">Ingeniero de Sistemas</div>
+                <div class="comentario">
+                    <p>"El mejor desarrollador con el que he trabajado. Código limpio y bien documentado."</p>
+                </div>
+                <div class="calificacion">★★★★★</div>
+            </div>
+
+            <!-- Cliente 7 - Ejecutiva con traje formal -->
+            <div class="cliente" data-id="7">
+                <button class="btn-eliminar" onclick="eliminarComentario(this)"><i class="fas fa-trash"></i></button>
+                <div class="cliente-foto">
+                    <img src="https://images.pexels.com/photos/3769026/pexels-photo-3769026.jpeg?w=150&h=150&fit=crop" alt="Patricia Rojas">
+                </div>
+                <h3>Patricia Rojas</h3>
+                <div class="empresa">Marketing Digital Perú</div>
+                <div class="cargo">Gerente de Marketing</div>
+                <div class="comentario">
+                    <p>"Solución rápida a todos nuestros problemas técnicos. Muy recomendable para proyectos web."</p>
+                </div>
+                <div class="calificacion">★★★★★</div>
+            </div>
+
+            <!-- Cliente 8 - Ejecutivo con terno -->
+            <div class="cliente" data-id="8">
+                <button class="btn-eliminar" onclick="eliminarComentario(this)"><i class="fas fa-trash"></i></button>
+                <div class="cliente-foto">
+                    <img src="https://images.pexels.com/photos/2380794/pexels-photo-2380794.jpeg?w=150&h=150&fit=crop" alt="Andrés Huamán">
+                </div>
+                <h3>Andrés Huamán</h3>
+                <div class="empresa">EducaTech</div>
+                <div class="cargo">Director Académico</div>
+                <div class="comentario">
+                    <p>"La aplicación que desarrolló es increíble. Fácil de usar y muy funcional. 5 estrellas."</p>
+                </div>
+                <div class="calificacion">★★★★★</div>
+            </div>
+
+            <!-- Cliente 9 - Ejecutiva con traje -->
+            <div class="cliente" data-id="9">
+                <button class="btn-eliminar" onclick="eliminarComentario(this)"><i class="fas fa-trash"></i></button>
+                <div class="cliente-foto">
+                    <img src="https://images.pexels.com/photos/3769023/pexels-photo-3769023.jpeg?w=150&h=150&fit=crop" alt="Carmen Soto">
+                </div>
+                <h3>Carmen Soto</h3>
+                <div class="empresa">Moda Express</div>
+                <div class="cargo">Propietaria</div>
+                <div class="comentario">
+                    <p>"Atención personalizada y resultados excelentes. Superó todas mis expectativas."</p>
+                </div>
+                <div class="calificacion">★★★★★</div>
+            </div>
+
+            <!-- Cliente 10 - Ejecutivo con terno -->
+            <div class="cliente" data-id="10">
+                <button class="btn-eliminar" onclick="eliminarComentario(this)"><i class="fas fa-trash"></i></button>
+                <div class="cliente-foto">
+                    <img src="https://images.pexels.com/photos/2269872/pexels-photo-2269872.jpeg?w=150&h=150&fit=crop" alt="Miguel Ángel Prado">
+                </div>
+                <h3>Miguel Ángel Prado</h3>
+                <div class="empresa">Constructora Los Andes</div>
+                <div class="cargo">Gerente General</div>
+                <div class="comentario">
+                    <p>"Gran profesional, siempre disponible para resolver dudas. Mi negocio creció gracias a su trabajo."</p>
+                </div>
+                <div class="calificacion">★★★★★</div>
+            </div>
+        </div>
+        
+        <p style="text-align: center; margin-top: 2rem; color: var(--gris);">
+            <i class="fas fa-comments"></i> Total de comentarios: <span id="totalClientes">10</span>
+        </p>
+    </div>
+</main>
+
+<footer class="footer">
+    <p>Todos los derechos reservados. Jean Carlos Meza Chuquillanqui © 2024</p>
+</footer>
+
+<script>
+    let comentarioId = 11;
+
+    document.getElementById('btnAgregar').addEventListener('click', function() {
+        const formulario = document.getElementById('formularioAgregar');
+        formulario.classList.toggle('mostrar');
+    });
+
+    document.getElementById('btnCancelar').addEventListener('click', function() {
+        document.getElementById('formularioAgregar').classList.remove('mostrar');
+        limpiarFormulario();
+    });
+
+    function limpiarFormulario() {
+        document.getElementById('nombreCliente').value = '';
+        document.getElementById('empresaCliente').value = '';
+        document.getElementById('cargoCliente').value = '';
+        document.getElementById('comentarioCliente').value = '';
+        document.getElementById('calificacion').value = '5';
+    }
+
+    function generarEstrellas(puntuacion) {
+        let estrellas = '';
+        for(let i = 1; i <= 5; i++) {
+            if(i <= puntuacion) {
+                estrellas += '★';
+            } else {
+                estrellas += '☆';
+            }
+        }
+        return estrellas;
+    }
+
+    // Imágenes elegantes para nuevos comentarios
+    const fotosElegantes = [
+        'https://images.pexels.com/photos/3769021/pexels-photo-3769021.jpeg?w=150&h=150&fit=crop',
+        'https://images.pexels.com/photos/697509/pexels-photo-697509.jpeg?w=150&h=150&fit=crop',
+        'https://images.pexels.com/photos/3769034/pexels-photo-3769034.jpeg?w=150&h=150&fit=crop',
+        'https://images.pexels.com/photos/3771110/pexels-photo-3771110.jpeg?w=150&h=150&fit=crop',
+        'https://images.pexels.com/photos/3771082/pexels-photo-3771082.jpeg?w=150&h=150&fit=crop',
+        'https://images.pexels.com/photos/2379005/pexels-photo-2379005.jpeg?w=150&h=150&fit=crop',
+        'https://images.pexels.com/photos/3769026/pexels-photo-3769026.jpeg?w=150&h=150&fit=crop',
+        'https://images.pexels.com/photos/2380794/pexels-photo-2380794.jpeg?w=150&h=150&fit=crop'
+    ];
+
+    function obtenerFotoElegante() {
+        return fotosElegantes[Math.floor(Math.random() * fotosElegantes.length)];
+    }
+
+    document.getElementById('btnGuardar').addEventListener('click', function() {
+        const nombre = document.getElementById('nombreCliente').value;
+        const empresa = document.getElementById('empresaCliente').value;
+        const cargo = document.getElementById('cargoCliente').value;
+        const comentario = document.getElementById('comentarioCliente').value;
+        const calificacion = parseInt(document.getElementById('calificacion').value);
+
+        if(nombre === '' || empresa === '' || comentario === '') {
+            alert('Por favor, completa los campos requeridos (Nombre, Empresa y Comentario)');
+            return;
+        }
+
+        const nuevoComentario = document.createElement('div');
+        nuevoComentario.className = 'cliente';
+        nuevoComentario.setAttribute('data-id', comentarioId);
+        nuevoComentario.innerHTML = `
+            <button class="btn-eliminar" onclick="eliminarComentario(this)"><i class="fas fa-trash"></i></button>
+            <div class="cliente-foto">
+                <img src="${obtenerFotoElegante()}" alt="${nombre}">
+            </div>
+            <h3>${nombre}</h3>
+            <div class="empresa">${empresa}</div>
+            <div class="cargo">${cargo || 'Cliente'}</div>
+            <div class="comentario">
+                <p>"${comentario}"</p>
+            </div>
+            <div class="calificacion">${generarEstrellas(calificacion)}</div>
+        `;
+
+        document.getElementById('clientesGrid').appendChild(nuevoComentario);
+        comentarioId++;
+        actualizarContador();
+        document.getElementById('formularioAgregar').classList.remove('mostrar');
+        limpiarFormulario();
+        alert('¡Comentario publicado exitosamente!');
+    });
+
+    function eliminarComentario(boton) {
+        if(confirm('¿Estás seguro de eliminar este comentario?')) {
+            const comentario = boton.parentElement;
+            comentario.remove();
+            actualizarContador();
+        }
+    }
+
+    function actualizarContador() {
+        const total = document.querySelectorAll('.cliente').length;
+        document.getElementById('totalClientes').innerText = total;
+    }
+</script>
+
+</body>
+</html>
